@@ -5,12 +5,12 @@ def get_personal_data():
                 <p>
                     I am an undergraduate student in Artificial Intelligence at
                     <a href="https://www.hkust-gz.edu.cn/" target="_blank">The Hong Kong University of Science and Technology (Guangzhou)</a>, supervised by <a href="https://www.yingcong.me/" target="_blank">Prof. Ying-Cong Chen</a>.
-                    I have spent wonderful times collabrating with <a href="https://scholar.google.com/citations?user=Vm1moSIAAAAJ&hl=en" target="_blank">Zhen Yang</a> in Prof. Chen's lab.
-                    I was also privileged to be supervised by <a href="https://scholar.google.com/citations?user=kSU8IiQAAAAJ&hl=en" target="_blank">Dr. Qichun Yang</a> at the begining of my research journey.
-                    My research interests focus on how reward or preference signals, test-time feedback, and trajectory-level guidance can be used to improve the controllability, reliability, and alignment of diffusion-based generative models.
+                    I have spent wonderful times collaborating with <a href="https://scholar.google.com/citations?user=Vm1moSIAAAAJ&hl=en" target="_blank">Zhen Yang</a> in Prof. Chen's lab.
+                    I was also privileged to be supervised by <a href="https://scholar.google.com/citations?user=kSU8IiQAAAAJ&hl=en" target="_blank">Dr. Qichun Yang</a> at the beginning of my research journey.
+                    I am also supervised by <a href="https://finspire13.github.io/" target="_blank" rel="noopener noreferrer">Dr. Daochang Liu</a> from The University of Western Australia.
+                    My research interests lie in embodied AI and physical intelligence, with a focus on world-action models (WAMs).
                 </p>
                 <p>
-                    <a href="MinyangLi_CV.pdf" target="_blank" style="margin-right: 5px"><i class="fa fa-address-card fa-lg"></i> CV</a>
                     <span style="margin-right: 5px"><i class="far fa-envelope-open fa-lg"></i> {email}</span>
                     <a href="https://scholar.google.com/citations?user=iahnRcgAAAAJ&hl=zh-CN" target="_blank" style="margin-right: 5px"><i class="fa-solid fa-book"></i> Scholar</a>
                 </p>
@@ -112,6 +112,14 @@ def get_talk_entry(entry_key, entry):
 def get_publications_html():
     publications = [
         {
+            'title': 'DriftWAM: Faster World-Action Models via Action-Aware Video Drifting',
+            'authors': '<span style="font-weight: bold;">Minyang Li</span>, Siyu Xu, Yunke Wang, Ying-Cong Chen, Chang Xu, and Daochang Liu',
+            'venue': 'arXiv preprint',
+            'year': '2026',
+            'img': 'assets/img/publications/driftwam-method.webp',
+            'arxiv': 'https://arxiv.org/abs/2611.33797',
+        },
+        {
             'title': 'RectifiedHR: Enable Efficient High-Resolution Synthesis via Energy Rectification',
             'authors': 'Zhen Yang*, Guibao Shen*, <span style="font-weight: bold;">Minyang Li*</span>, Liang Hou, Mushui Liu, Luozhou Wang, Xin Tao, and Ying-Cong Chen',
             'venue': 'CVPR Findings',
@@ -128,24 +136,26 @@ def get_publications_html():
             'pdf': 'https://sciprofiles.com/publication/view/d60a42132a66345cf41ba02e72aa2119',
         },
     ]
-    s = ""
-    for publication in publications:
-        s += f"""
-            <div style="margin-bottom: 3em;">
-                <div class="row">
-                    <div class="col-sm-3">
-                        <img src="{publication['img']}" class="img-fluid img-thumbnail" alt="Project image">
-                    </div>
-                    <div class="col-sm-9">
-                        {publication['title']}<br>
-                        {publication['authors']}<br>
-                        <span style="font-style: italic;">{publication['venue']}</span>, {publication['year']}<br>
-                        <a href="{publication['pdf']}" target="_blank">PDF</a>
-                    </div>
-                </div>
+    entries = []
+    for paper in publications:
+        link_url = paper.get('arxiv') or paper['pdf']
+        link_label = 'arXiv' if paper.get('arxiv') else 'PDF'
+        entries.append(f"""
+          <li>
+            <div class="row publication-entry">
+              <div class="col-sm-3 abbr">
+                <img class="preview img-fluid rounded" src="{paper['img']}" alt="Overview of {paper['title']}" loading="lazy">
+              </div>
+              <div class="col-sm-9">
+                <div class="title">{paper['title']}</div>
+                <div class="author">{paper['authors']}</div>
+                <div class="periodical"><em>{paper['venue']}</em>, {paper['year']}</div>
+                <div class="links"><a class="btn btn-sm z-depth-0" href="{link_url}" target="_blank" rel="noopener noreferrer">{link_label}</a></div>
+              </div>
             </div>
-        """
-    return s
+          </li>""")
+    return '<div class="publications"><ol class="bibliography">' + ''.join(entries) + '</ol></div>'
+
 
 def get_talks_html():
     return ""
@@ -167,9 +177,15 @@ def get_education_html():
 def get_research_html():
     return """
         <div style="margin-bottom: 2em;">
+            <span style="font-weight: bold;">Remote Research Intern</span>
+            <span style="float: right;">Aug. 2026 - Present</span><br>
+            Supervisor: <a href="https://finspire13.github.io/" target="_blank" rel="noopener noreferrer">Dr. Daochang Liu</a><br>
+            The University of Western Australia
+        </div>
+        <div style="margin-bottom: 2em;">
             <span style="font-weight: bold;">AI Researcher (Algorithm Intern)</span>
-            <span style="float: right;">Mar. 2026 - Present</span><br>
-            Mentor: <a href="https://ieeexplore.ieee.org/author/37086305237" target="_blank">Dr. Tianyi Zhang</a><br>
+            <span style="float: right;">Mar. 2026 - Aug. 2026</span><br>
+            Mentor: <a href="https://scholar.google.com/citations?user=xgQxn1MAAAAJ&amp;hl=zh-CN" target="_blank" rel="noopener noreferrer">Dr. Tianyi Zhang</a><br>
             <a href="https://knowinai.com/" target="_blank">Knowin AI</a>, Nanshan, Shenzhen, China
         </div>
     """
@@ -203,98 +219,89 @@ def get_projects_html():
     """
 
 def get_index_html():
-    pub = get_publications_html()
-    education = get_education_html()
-    research = get_research_html()
-    projects = get_projects_html()
-    name, bio_text, footer = get_personal_data()
-    s = f"""
-    <!doctype html>
-<html lang="en">
-
+    import re
+    from datetime import date
+    name, bio_text, _ = get_personal_data()
+    bio_text = re.sub(r'<i\b[^>]*>.*?</i>', '', bio_text)
+    return f"""<!doctype html>
+<html lang="en" data-theme="light">
 <head>
-  <!-- Required meta tags -->
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-
-  <!-- Bootstrap CSS -->
-  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css"
-    integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css" integrity="sha512-xh6O/CkQoPOWDdYTDqeRdPCVd1SpvCA9XXcUnZS2FmJNp1coAFzvtCN9BmamE+4aHK8yyUHUSCcJHgXloTyT2A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-
-  <title>{name[0] + ' ' + name[1]}</title>
-  <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Minyang Li — undergraduate in Artificial Intelligence at HKUST(GZ). Research, publications, education, and experience.">
+  <meta name="theme-color" content="#ffffff">
+  <meta property="og:title" content="Minyang Li">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://minyangli.github.io/">
+  <meta property="og:description" content="Research, publications, education, and experience.">
+  <meta property="og:image" content="https://minyangli.github.io/assets/img/profile.png">
+  <title>Minyang Li</title>
+  <link rel="canonical" href="https://minyangli.github.io/">
+  <link rel="icon" href="assets/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/css/mdb.min.css">
+  <link rel="stylesheet" href="assets/css/al-folio.css">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script>try{{document.documentElement.dataset.theme=localStorage.getItem('homepage-theme')||'light';}}catch(e){{}}</script>
+  <script src="assets/js/site.js" defer></script>
 </head>
-
-<body>
-    <div class="container">
-        <div class="row">
-            <div class="col-md-1"></div>
-            <div class="col-md-10">
-                <div class="row" style="margin-top: 3em;">
-                    <div class="col-sm-12" style="margin-bottom: 1em;">
-                    <h3 class="display-4" style="text-align: center;"><span style="font-weight: bold;">{name[0]}</span> {name[1]}</h3>
-                    </div>
-                    <br>
-                    <div class="col-md-10" style="">
-                        {bio_text}
-                    </div>
-                    <div class="col-md-2" style="">
-                        <img src="assets/img/profile.jpg" class="img-thumbnail" width="280px" alt="Profile picture">
-                    </div>
-                </div>
-                <div class="row" style="margin-top: 1em;">
-                    <div class="col-sm-12" style="">
-                        <h4>Education</h4>
-                        {education}
-                    </div>
-                </div>
-                <div class="row" style="margin-top: 1em;">
-                    <div class="col-sm-12" style="">
-                        <h4>Publications</h4>
-                        {pub}
-                    </div>
-                </div>
-                <div class="row" style="margin-top: 3em;">
-                    <div class="col-sm-12" style="">
-                        <h4>Internship</h4>
-                        {research}
-                    </div>
-                </div>
-                <div class="row" style="margin-top: 3em;">
-                    <div class="col-sm-12" style="">
-                        <h4>Selected Projects</h4>
-                        {projects}
-                    </div>
-                </div>
-                <div class="row" style="margin-top: 3em; margin-bottom: 1em;">
-                    {footer}
-                </div>
-            </div>
-            <div class="col-md-1"></div>
+<body class="fixed-top-nav sticky-bottom-footer">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header>
+    <nav id="navbar" class="navbar navbar-light navbar-expand fixed-top" aria-label="Main navigation">
+      <div class="container">
+        <a class="navbar-brand title font-weight-lighter" href="#about"><span class="font-weight-bold">{name[0]}</span> {name[1]}</a>
+        <ul class="navbar-nav ml-auto flex-nowrap">
+          <li class="nav-item active"><a class="nav-link" href="#about" aria-current="location">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#publications">Publications</a></li>
+          <li class="theme-item"><button id="theme-toggle" type="button" aria-label="Switch to dark theme" title="Switch theme">
+            <svg class="theme-moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.9 13.1A9 9 0 0 1 10.9 3.1 9 9 0 1 0 20.9 13.1Z"/></svg>
+            <svg class="theme-sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+          </button></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+  <main id="main" class="container mt-5" tabindex="-1">
+    <div class="post">
+      <section id="about" aria-labelledby="name-heading">
+        <header class="post-header">
+          <h1 class="post-title" id="name-heading"><span class="font-weight-bold">{name[0]}</span> {name[1]}</h1>
+          <p class="desc">Artificial Intelligence · HKUST(GZ)</p>
+        </header>
+        <div class="profile float-right">
+          <img src="assets/img/profile.png" alt="Minyang Li's profile image" class="img-fluid z-depth-1 rounded" width="1254" height="1254" fetchpriority="high">
         </div>
+        <div class="clearfix about-copy">{bio_text}</div>
+      </section>
+      <section id="education" class="homepage-section education" aria-labelledby="education-heading">
+        <h2 id="education-heading">Education</h2>
+        {get_education_html()}
+      </section>
+      <section id="publications" class="homepage-section" aria-labelledby="publications-heading">
+        <h2 id="publications-heading">Publications</h2>
+        {get_publications_html()}
+      </section>
+      <section id="experience" class="homepage-section experience" aria-labelledby="experience-heading">
+        <h2 id="experience-heading">Research &amp; Internship Experience</h2>
+        {get_research_html()}
+      </section>
     </div>
-
-    <!-- Optional JavaScript -->
-    <!-- jQuery first, then Popper.js, then Bootstrap JS -->
-    <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js"
-      integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN"
-      crossorigin="anonymous"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js"
-      integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q"
-      crossorigin="anonymous"></script>
-    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js"
-      integrity="sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl"
-      crossorigin="anonymous"></script>
+  </main>
+  <footer class="sticky-bottom">
+    <div class="container">© {date.today().year} Minyang Li. Based on <a href="https://github.com/alshedivat/al-folio" target="_blank" rel="noopener noreferrer">al-folio</a>.</div>
+  </footer>
 </body>
-
 </html>
-    """
-    return s
+"""
+
 
 
 def write_index_html(filename='index.html'):
-    s = get_index_html()
+    s = '\n'.join(line.rstrip() for line in get_index_html().splitlines()) + '\n'
     with open(filename, 'w') as f:
         f.write(s)
     print(f'Written index content to {filename}.')

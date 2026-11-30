@@ -1,55 +1,73 @@
-
-    <!doctype html>
-<html lang="en">
-
+<!doctype html>
+<html lang="en" data-theme="light">
 <head>
-  <!-- Required meta tags -->
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-
-  <!-- Bootstrap CSS -->
-  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css"
-    integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css" integrity="sha512-xh6O/CkQoPOWDdYTDqeRdPCVd1SpvCA9XXcUnZS2FmJNp1coAFzvtCN9BmamE+4aHK8yyUHUSCcJHgXloTyT2A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Minyang Li — undergraduate in Artificial Intelligence at HKUST(GZ). Research, publications, education, and experience.">
+  <meta name="theme-color" content="#ffffff">
+  <meta property="og:title" content="Minyang Li">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://minyangli.github.io/">
+  <meta property="og:description" content="Research, publications, education, and experience.">
+  <meta property="og:image" content="https://minyangli.github.io/assets/img/profile.png">
   <title>Minyang Li</title>
-  <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
+  <link rel="canonical" href="https://minyangli.github.io/">
+  <link rel="icon" href="assets/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/css/mdb.min.css">
+  <link rel="stylesheet" href="assets/css/al-folio.css">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem('homepage-theme')||'light';}catch(e){}</script>
+  <script src="assets/js/site.js" defer></script>
 </head>
-
-<body>
-    <div class="container">
-        <div class="row">
-            <div class="col-md-1"></div>
-            <div class="col-md-10">
-                <div class="row" style="margin-top: 3em;">
-                    <div class="col-sm-12" style="margin-bottom: 1em;">
-                    <h3 class="display-4" style="text-align: center;"><span style="font-weight: bold;">Minyang</span> Li</h3>
-                    </div>
-                    <br>
-                    <div class="col-md-10" style="">
-                        
+<body class="fixed-top-nav sticky-bottom-footer">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header>
+    <nav id="navbar" class="navbar navbar-light navbar-expand fixed-top" aria-label="Main navigation">
+      <div class="container">
+        <a class="navbar-brand title font-weight-lighter" href="#about"><span class="font-weight-bold">Minyang</span> Li</a>
+        <ul class="navbar-nav ml-auto flex-nowrap">
+          <li class="nav-item active"><a class="nav-link" href="#about" aria-current="location">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#publications">Publications</a></li>
+          <li class="theme-item"><button id="theme-toggle" type="button" aria-label="Switch to dark theme" title="Switch theme">
+            <svg class="theme-moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.9 13.1A9 9 0 0 1 10.9 3.1 9 9 0 1 0 20.9 13.1Z"/></svg>
+            <svg class="theme-sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+          </button></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+  <main id="main" class="container mt-5" tabindex="-1">
+    <div class="post">
+      <section id="about" aria-labelledby="name-heading">
+        <header class="post-header">
+          <h1 class="post-title" id="name-heading"><span class="font-weight-bold">Minyang</span> Li</h1>
+          <p class="desc">Artificial Intelligence · HKUST(GZ)</p>
+        </header>
+        <div class="profile float-right">
+          <img src="assets/img/profile.png" alt="Minyang Li's profile image" class="img-fluid z-depth-1 rounded" width="1254" height="1254" fetchpriority="high">
+        </div>
+        <div class="clearfix about-copy">
                 <p>
                     I am an undergraduate student in Artificial Intelligence at
                     <a href="https://www.hkust-gz.edu.cn/" target="_blank">The Hong Kong University of Science and Technology (Guangzhou)</a>, supervised by <a href="https://www.yingcong.me/" target="_blank">Prof. Ying-Cong Chen</a>.
-                    I have spent wonderful times collabrating with <a href="https://scholar.google.com/citations?user=Vm1moSIAAAAJ&hl=en" target="_blank">Zhen Yang</a> in Prof. Chen's lab.
-                    I was also privileged to be supervised by <a href="https://scholar.google.com/citations?user=kSU8IiQAAAAJ&hl=en" target="_blank">Dr. Qichun Yang</a> at the begining of my research journey.
-                    My research interests focus on how reward or preference signals, test-time feedback, and trajectory-level guidance can be used to improve the controllability, reliability, and alignment of diffusion-based generative models.
+                    I have spent wonderful times collaborating with <a href="https://scholar.google.com/citations?user=Vm1moSIAAAAJ&hl=en" target="_blank">Zhen Yang</a> in Prof. Chen's lab.
+                    I was also privileged to be supervised by <a href="https://scholar.google.com/citations?user=kSU8IiQAAAAJ&hl=en" target="_blank">Dr. Qichun Yang</a> at the beginning of my research journey.
+                    I am also supervised by <a href="https://finspire13.github.io/" target="_blank" rel="noopener noreferrer">Dr. Daochang Liu</a> from The University of Western Australia.
+                    My research interests lie in embodied AI and physical intelligence, with a focus on world-action models (WAMs).
                 </p>
                 <p>
-                    <a href="MinyangLi_CV.pdf" target="_blank" style="margin-right: 5px"><i class="fa fa-address-card fa-lg"></i> CV</a>
-                    <span style="margin-right: 5px"><i class="far fa-envelope-open fa-lg"></i> mli861@connect.hkust-gz.edu.cn</span>
-                    <a href="https://scholar.google.com/citations?user=iahnRcgAAAAJ&hl=zh-CN" target="_blank" style="margin-right: 5px"><i class="fa-solid fa-book"></i> Scholar</a>
+                    <span style="margin-right: 5px"> mli861@connect.hkust-gz.edu.cn</span>
+                    <a href="https://scholar.google.com/citations?user=iahnRcgAAAAJ&hl=zh-CN" target="_blank" style="margin-right: 5px"> Scholar</a>
                 </p>
-    
-                    </div>
-                    <div class="col-md-2" style="">
-                        <img src="assets/img/profile.jpg" class="img-thumbnail" width="280px" alt="Profile picture">
-                    </div>
-                </div>
-                <div class="row" style="margin-top: 1em;">
-                    <div class="col-sm-12" style="">
-                        <h4>Education</h4>
-                        
+    </div>
+      </section>
+      <section id="education" class="homepage-section education" aria-labelledby="education-heading">
+        <h2 id="education-heading">Education</h2>
+
         <div style="margin-bottom: 2em;">
             <span style="font-weight: bold;">The Hong Kong University of Science and Technology (Guangzhou)</span>
             <span style="float: right;">Sep. 2023 - Jun. 2027 (expected)</span><br>
@@ -60,116 +78,72 @@
             <span style="float: right;">Jun. 2026 - Jul. 2026</span><br>
             Exchange student.
         </div>
-    
-                    </div>
-                </div>
-                <div class="row" style="margin-top: 1em;">
-                    <div class="col-sm-12" style="">
-                        <h4>Publications</h4>
-                        
-            <div style="margin-bottom: 3em;">
-                <div class="row">
-                    <div class="col-sm-3">
-                        <img src="assets/img/publications/Screenshot 2026-06-08 at 11.38.04.png" class="img-fluid img-thumbnail" alt="Project image">
-                    </div>
-                    <div class="col-sm-9">
-                        RectifiedHR: Enable Efficient High-Resolution Synthesis via Energy Rectification<br>
-                        Zhen Yang*, Guibao Shen*, <span style="font-weight: bold;">Minyang Li*</span>, Liang Hou, Mushui Liu, Luozhou Wang, Xin Tao, and Ying-Cong Chen<br>
-                        <span style="font-style: italic;">CVPR Findings</span>, 2026<br>
-                        <a href="https://openaccess.thecvf.com/content/CVPR2026F/papers/Yang_RectifiedHR_Enable_Efficient_High-Resolution_Synthesis_via_Energy_Rectification_CVPRF_2026_paper.pdf" target="_blank">PDF</a>
-                    </div>
-                </div>
+
+      </section>
+      <section id="publications" class="homepage-section" aria-labelledby="publications-heading">
+        <h2 id="publications-heading">Publications</h2>
+        <div class="publications"><ol class="bibliography">
+          <li>
+            <div class="row publication-entry">
+              <div class="col-sm-3 abbr">
+                <img class="preview img-fluid rounded" src="assets/img/publications/driftwam-method.webp" alt="Overview of DriftWAM: Faster World-Action Models via Action-Aware Video Drifting" loading="lazy">
+              </div>
+              <div class="col-sm-9">
+                <div class="title">DriftWAM: Faster World-Action Models via Action-Aware Video Drifting</div>
+                <div class="author"><span style="font-weight: bold;">Minyang Li</span>, Siyu Xu, Yunke Wang, Ying-Cong Chen, Chang Xu, and Daochang Liu</div>
+                <div class="periodical"><em>arXiv preprint</em>, 2026</div>
+                <div class="links"><a class="btn btn-sm z-depth-0" href="https://arxiv.org/abs/2611.33797" target="_blank" rel="noopener noreferrer">arXiv</a></div>
+              </div>
             </div>
-        
-            <div style="margin-bottom: 3em;">
-                <div class="row">
-                    <div class="col-sm-3">
-                        <img src="assets/img/publications/Screenshot 2026-06-08 at 11.38.22.png" class="img-fluid img-thumbnail" alt="Project image">
-                    </div>
-                    <div class="col-sm-9">
-                        Future Climate Change Increases Streamflow and Risks of Hydrological Hazards in the Pearl River Basin<br>
-                        Haoyuan Yu, Qichun Yang, Liuqian Yu, Xia Li, <span style="font-weight: bold;">Minyang Li</span>, and Yingxian Yang<br>
-                        <span style="font-style: italic;">Water</span>, 2026<br>
-                        <a href="https://sciprofiles.com/publication/view/d60a42132a66345cf41ba02e72aa2119" target="_blank">PDF</a>
-                    </div>
-                </div>
+          </li>
+          <li>
+            <div class="row publication-entry">
+              <div class="col-sm-3 abbr">
+                <img class="preview img-fluid rounded" src="assets/img/publications/Screenshot 2026-06-08 at 11.38.04.png" alt="Overview of RectifiedHR: Enable Efficient High-Resolution Synthesis via Energy Rectification" loading="lazy">
+              </div>
+              <div class="col-sm-9">
+                <div class="title">RectifiedHR: Enable Efficient High-Resolution Synthesis via Energy Rectification</div>
+                <div class="author">Zhen Yang*, Guibao Shen*, <span style="font-weight: bold;">Minyang Li*</span>, Liang Hou, Mushui Liu, Luozhou Wang, Xin Tao, and Ying-Cong Chen</div>
+                <div class="periodical"><em>CVPR Findings</em>, 2026</div>
+                <div class="links"><a class="btn btn-sm z-depth-0" href="https://openaccess.thecvf.com/content/CVPR2026F/papers/Yang_RectifiedHR_Enable_Efficient_High-Resolution_Synthesis_via_Energy_Rectification_CVPRF_2026_paper.pdf" target="_blank" rel="noopener noreferrer">PDF</a></div>
+              </div>
             </div>
-        
-                    </div>
-                </div>
-                <div class="row" style="margin-top: 3em;">
-                    <div class="col-sm-12" style="">
-                        <h4>Internship</h4>
-                        
+          </li>
+          <li>
+            <div class="row publication-entry">
+              <div class="col-sm-3 abbr">
+                <img class="preview img-fluid rounded" src="assets/img/publications/Screenshot 2026-06-08 at 11.38.22.png" alt="Overview of Future Climate Change Increases Streamflow and Risks of Hydrological Hazards in the Pearl River Basin" loading="lazy">
+              </div>
+              <div class="col-sm-9">
+                <div class="title">Future Climate Change Increases Streamflow and Risks of Hydrological Hazards in the Pearl River Basin</div>
+                <div class="author">Haoyuan Yu, Qichun Yang, Liuqian Yu, Xia Li, <span style="font-weight: bold;">Minyang Li</span>, and Yingxian Yang</div>
+                <div class="periodical"><em>Water</em>, 2026</div>
+                <div class="links"><a class="btn btn-sm z-depth-0" href="https://sciprofiles.com/publication/view/d60a42132a66345cf41ba02e72aa2119" target="_blank" rel="noopener noreferrer">PDF</a></div>
+              </div>
+            </div>
+          </li></ol></div>
+      </section>
+      <section id="experience" class="homepage-section experience" aria-labelledby="experience-heading">
+        <h2 id="experience-heading">Research &amp; Internship Experience</h2>
+
+        <div style="margin-bottom: 2em;">
+            <span style="font-weight: bold;">Remote Research Intern</span>
+            <span style="float: right;">Aug. 2026 - Present</span><br>
+            Supervisor: <a href="https://finspire13.github.io/" target="_blank" rel="noopener noreferrer">Dr. Daochang Liu</a><br>
+            The University of Western Australia
+        </div>
         <div style="margin-bottom: 2em;">
             <span style="font-weight: bold;">AI Researcher (Algorithm Intern)</span>
-            <span style="float: right;">Mar. 2026 - Present</span><br>
-            Mentor: <a href="https://ieeexplore.ieee.org/author/37086305237" target="_blank">Dr. Tianyi Zhang</a><br>
+            <span style="float: right;">Mar. 2026 - Aug. 2026</span><br>
+            Mentor: <a href="https://scholar.google.com/citations?user=xgQxn1MAAAAJ&amp;hl=zh-CN" target="_blank" rel="noopener noreferrer">Dr. Tianyi Zhang</a><br>
             <a href="https://knowinai.com/" target="_blank">Knowin AI</a>, Nanshan, Shenzhen, China
         </div>
-    
-                    </div>
-                </div>
-                <div class="row" style="margin-top: 3em;">
-                    <div class="col-sm-12" style="">
-                        <h4>Selected Projects</h4>
-                        
-        <div style="margin-bottom: 2em;">
-            <span style="font-weight: bold;">Multi-Object Image Editing</span><br>
-            <span style="font-style: italic;">Independent, Course Project in Deep Learning</span><br>
-            Proposed VGFE, an inversion-free flow-based image editing framework that uses VQA-guided editing strength search to automatically select optimal edit strength while reducing computational overhead.
-            Extended the method to multi-object editing by designing a reassembly and re-editing pipeline tailored for inversion-free diffusion/flow models.
-            (<a href="https://drive.google.com/file/d/1i1UlNpWH-OpHx7uIAk3uxUgMi0ek5Ehb/view?usp=sharing" target="_blank">Report</a>)
-        </div>
-        <div style="margin-bottom: 2em;">
-            <span style="font-weight: bold;">Skeleton-Adhered Style Transfer for Chinese Characters</span><br>
-            <span style="font-style: italic;">Collaborator: Jian Yang, Course Project in CompTec for Sketch-based Creativity</span><br>
-            Developed CalliGen, a sketch-based Chinese calligraphy generation system that transforms rough handwritten skeletons into stylized calligraphic characters while preserving users' structural intent.
-            Designed an efficient pipeline to construct a large-scale paired dataset of Chinese character images and skeletons for training.
-            Co-designed an interactive prototype supporting sketch editing, style selection, and real-time generation.
-            (<a href="https://drive.google.com/file/d/18R5_xT_vy4KYV7v_KD1ehNGC0PfeRrCm/view?usp=sharing" target="_blank">Report</a>)
-            (<a href="https://github.com/MinyangLi/CalliGen" target="_blank">Code</a>)
-            (<a href="https://drive.google.com/file/d/1iQRfb1LKmFFCS4X1nILYP2oTv_eOPs8E/view?usp=sharing" target="_blank">Demo video</a>)
-        </div>
-        <div style="margin-bottom: 2em;">
-            <span style="font-weight: bold;">Fact-Aware Consistency Scoring for Model-Generated Answers</span><br>
-            <span style="font-style: italic;">Collaborator: <a href="https://cozy000000.github.io/" target="_blank">Zhiyi Chen</a>, Zhiling Li, Course Project in Intro2NLP</span><br>
-            To address the limitations of global embedding similarity in detecting entity, date, number, and span-level errors, we proposed FS-BGE, a BGE-M3 ColBERT-based similarity score with factual token reweighting and answer-span mismatch penalties, and I further explored bidirectional NLI-based entailment scoring and scoring in hyperbolic space.
-            (<a href="https://drive.google.com/file/d/1FaRJxWKnEG81mTCiP8CgtOgxh89Ikwip/view?usp=sharing" target="_blank">Report</a>)
-            (<a href="https://github.com/MinyangLi/nlp_project" target="_blank">Code</a>)
-        </div>
-    
-                    </div>
-                </div>
-                <div class="row" style="margin-top: 3em; margin-bottom: 1em;">
-                    
-            <div class="col-sm-12" style="">
-                <h4>Homepage Template</h4>
-                <p>
-                    This homepage is adapted from the open-source
-                    <a href="https://github.com/m-niemeyer/m-niemeyer.github.io" target="_blank">m-niemeyer/m-niemeyer.github.io</a>
-                    academic homepage template.
-                </p>
-            </div>
-    
-                </div>
-            </div>
-            <div class="col-md-1"></div>
-        </div>
+
+      </section>
     </div>
-
-    <!-- Optional JavaScript -->
-    <!-- jQuery first, then Popper.js, then Bootstrap JS -->
-    <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js"
-      integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN"
-      crossorigin="anonymous"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js"
-      integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q"
-      crossorigin="anonymous"></script>
-    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js"
-      integrity="sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl"
-      crossorigin="anonymous"></script>
+  </main>
+  <footer class="sticky-bottom">
+    <div class="container">© 2026 Minyang Li. Based on <a href="https://github.com/alshedivat/al-folio" target="_blank" rel="noopener noreferrer">al-folio</a>.</div>
+  </footer>
 </body>
-
 </html>
-    
